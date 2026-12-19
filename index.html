@@ -1002,6 +1002,14 @@
             background: linear-gradient(135deg, #2E1065 0%, #4C1D95 48%, #7C2D12 100%);
         }
 
+        .art-shakhbit {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 52%, #FFEDD5 100%);
+        }
+
+        html.dark .art-shakhbit {
+            background: linear-gradient(135deg, #1E293B 0%, #2D2418 52%, #431407 100%);
+        }
+
         .art-soon {
             background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
         }
@@ -2539,6 +2547,52 @@
                             </div>
                         </button>
 
+                        <!-- 1.5 البطاقة الجديدة: لعبة شخبط (رسم وتخمين أونلاين) -->
+                        <button type="button" onclick="openGameSheet('شخبط.html', 'لعبة شخبط')"
+                            class="game-glass-card col-span-2 cursor-pointer group">
+                            <div class="game-art-banner art-shakhbit">
+                                <span class="game-banner-pill">أونلاين • ورقي</span>
+                                <svg class="game-art-svg" viewBox="0 0 220 124" preserveAspectRatio="xMidYMid meet"
+                                    aria-hidden="true">
+                                    <!-- خطوط كراسة ناعمة -->
+                                    <g opacity="0.35" stroke="#93C5FD" stroke-width="1">
+                                        <line x1="0" y1="26" x2="220" y2="26" />
+                                        <line x1="0" y1="50" x2="220" y2="50" />
+                                        <line x1="0" y1="74" x2="220" y2="74" />
+                                        <line x1="0" y1="98" x2="220" y2="98" />
+                                    </g>
+                                    <!-- ورقة رسم مائلة -->
+                                    <rect x="34" y="14" width="152" height="94" rx="12" fill="#FFFDF7" stroke="#2B221B"
+                                        stroke-width="2.6" transform="rotate(-2 110 61)" />
+                                    <!-- شريط لاصق علوي -->
+                                    <rect x="88" y="6" width="44" height="13" rx="2" fill="#FDE047" fill-opacity="0.72"
+                                        stroke="#A16207" stroke-width="1" stroke-dasharray="3 2" />
+                                    <!-- خط رسم ملون -->
+                                    <path d="M54 74 C68 38, 92 38, 98 62 C104 82, 120 40, 136 52 C148 60, 146 78, 164 66"
+                                        fill="none" stroke="#EA580C" stroke-width="4" stroke-linecap="round" />
+                                    <!-- قلم رصاص -->
+                                    <g transform="translate(148,18) rotate(26)">
+                                        <rect x="0" y="0" width="13" height="44" rx="2.5" fill="#F59E0B" stroke="#2B221B" stroke-width="2" />
+                                        <rect x="0" y="0" width="13" height="8" rx="2" fill="#FDA4AF" stroke="#2B221B" stroke-width="1.8" />
+                                        <polygon points="0,44 13,44 6.5,58" fill="#FDE68A" stroke="#2B221B" stroke-width="2" />
+                                        <polygon points="4,53 9,53 6.5,58" fill="#2B221B" />
+                                    </g>
+                                    <!-- شارة شخبط -->
+                                    <rect x="58" y="79" width="104" height="27" rx="10" fill="#EA580C" stroke="#2B221B" stroke-width="2.5" />
+                                    <text x="110" y="98" text-anchor="middle" font-family="Cairo, sans-serif" font-size="16" font-weight="900"
+                                        fill="#FFFDF7">شَخْبِط!</text>
+                                </svg>
+                            </div>
+                            <div class="game-card-body">
+                                <div class="game-card-badges">
+                                    <span class="most-played-pill"><i class="fa-solid fa-paintbrush"></i> جديد</span>
+                                    <span class="game-inline-cat">رسم وتخمين • أونلاين</span>
+                                </div>
+                                <h4 class="game-card-title">لعبة شخبط</h4>
+                                <p class="game-card-desc">ارسم وخمّن في الشات بذكاء خندق الاصطناعي وتصميم ورقي!</p>
+                            </div>
+                        </button>
+
                         <!-- 2. لعبة XO -->
                         <button type="button" onclick="openGameSheet('اكس_او.html', 'لعبة XO')"
                             class="game-glass-card cursor-pointer group">
@@ -2636,7 +2690,7 @@
                                 <div class="min-w-0">
                                     <span class="block font-black text-xs text-primary truncate">استكشف جميع
                                         الألعاب</span>
-                                    <span class="block text-[10px] font-bold text-secondary truncate">برا السالفة، كرة
+                                    <span class="block text-[10px] font-bold text-secondary truncate">شخبط، برا السالفة، كرة
                                         البلياردو، كرة القدم، الثعبان، خمن اللاعب والمزيد...</span>
                                 </div>
                             </div>
@@ -2849,6 +2903,53 @@
                             </div>
                             <h3 class="game-card-title">لعبة XO</h3>
                             <p class="game-card-desc">تحدى ذكاء خصمك بإصدار الكراسة</p>
+                            <div class="game-featured-play-row">
+                                <span class="game-play-chip">
+                                    <span>العب الآن</span>
+                                    <i class="fa-solid fa-play rotate-180 text-[9px]"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Game Card: Shakhbit (لعبة شخبط) -->
+                    <div onclick="openGameSheet('شخبط.html', 'لعبة شخبط')" data-game-id="شخبط.html"
+                        data-title="لعبة شخبط شخبط رسم تخمين شات أونلاين ورقي جماعية ذكاء اصطناعي" data-category="group"
+                        class="game-card-item game-glass-card cursor-pointer group">
+                        <div class="game-art-banner art-shakhbit">
+                            <span class="game-banner-pill">أونلاين • جماعية</span>
+                            <svg class="game-art-svg" viewBox="0 0 220 124" preserveAspectRatio="xMidYMid meet"
+                                aria-hidden="true">
+                                <g opacity="0.35" stroke="#93C5FD" stroke-width="1">
+                                    <line x1="0" y1="26" x2="220" y2="26" />
+                                    <line x1="0" y1="50" x2="220" y2="50" />
+                                    <line x1="0" y1="74" x2="220" y2="74" />
+                                    <line x1="0" y1="98" x2="220" y2="98" />
+                                </g>
+                                <rect x="34" y="14" width="152" height="94" rx="12" fill="#FFFDF7" stroke="#2B221B"
+                                    stroke-width="2.6" transform="rotate(-2 110 61)" />
+                                <rect x="88" y="6" width="44" height="13" rx="2" fill="#FDE047" fill-opacity="0.72"
+                                    stroke="#A16207" stroke-width="1" stroke-dasharray="3 2" />
+                                <path d="M54 74 C68 38, 92 38, 98 62 C104 82, 120 40, 136 52 C148 60, 146 78, 164 66"
+                                    fill="none" stroke="#EA580C" stroke-width="4" stroke-linecap="round" />
+                                <g transform="translate(148,18) rotate(26)">
+                                    <rect x="0" y="0" width="13" height="44" rx="2.5" fill="#F59E0B" stroke="#2B221B" stroke-width="2" />
+                                    <rect x="0" y="0" width="13" height="8" rx="2" fill="#FDA4AF" stroke="#2B221B" stroke-width="1.8" />
+                                    <polygon points="0,44 13,44 6.5,58" fill="#FDE68A" stroke="#2B221B" stroke-width="2" />
+                                    <polygon points="4,53 9,53 6.5,58" fill="#2B221B" />
+                                </g>
+                                <rect x="58" y="79" width="104" height="27" rx="10" fill="#EA580C" stroke="#2B221B" stroke-width="2.5" />
+                                <text x="110" y="98" text-anchor="middle" font-family="Cairo, sans-serif" font-size="16" font-weight="900"
+                                    fill="#FFFDF7">شَخْبِط!</text>
+                            </svg>
+                        </div>
+                        <div class="game-card-body">
+                            <div class="game-card-badges">
+                                <span class="most-played-pill"><i class="fa-solid fa-paintbrush"></i> جديد</span>
+                                <span class="game-inline-cat">جماعية • أونلاين</span>
+                            </div>
+                            <h3 class="game-card-title">لعبة شخبط</h3>
+                            <p class="game-card-desc">ارسم وخمّن أونلاين بذكاء خندق وتصميم ورقي!</p>
                             <div class="game-featured-play-row">
                                 <span class="game-play-chip">
                                     <span>العب الآن</span>
