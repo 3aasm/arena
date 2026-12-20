@@ -6555,6 +6555,537 @@
             position: fixed !important;
             z-index: 10095 !important;
         }
+
+        /* ================================================================
+           بطاقة الاسم والشخصية المدمجة + النوافذ المنزلقة العصرية (نمط شخبط)
+           ================================================================ */
+        .pa-profile-strip {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 12px;
+            border-radius: 20px;
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            box-shadow: 0 4px 0 #CBD5E1, 0 10px 22px -10px rgba(15, 23, 42, 0.1);
+        }
+
+        #pa-lobby-root.pa-dark .pa-profile-strip {
+            background: #162033;
+            border-color: #293852;
+            box-shadow: 0 4px 0 #0A101D, 0 12px 24px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        .pa-avatar-trigger {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            border: 2px solid #E2E8F0;
+            background: #FFF7EB;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.14s ease;
+            padding: 2px;
+        }
+
+        #pa-lobby-root.pa-dark .pa-avatar-trigger {
+            border-color: #334155;
+            background: #0F172A;
+        }
+
+        .pa-avatar-trigger:active {
+            transform: scale(0.94);
+        }
+
+        .pa-avatar-trigger svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .pa-avatar-edit-dot {
+            position: absolute;
+            bottom: -4px;
+            left: -4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FF7B00;
+            color: #FFFFFF;
+            border: 2px solid #FFFFFF;
+            font-size: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #pa-lobby-root.pa-dark .pa-avatar-edit-dot {
+            border-color: #162033;
+        }
+
+        .pa-inline-name-wrap {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+        }
+
+        .pa-inline-name-wrap label {
+            font-size: 11px;
+            font-weight: 800;
+            color: #64748B;
+        }
+
+        #pa-lobby-root.pa-dark .pa-inline-name-wrap label {
+            color: #94A3B8;
+        }
+
+        .pa-inline-name-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            font-weight: 900;
+            color: #0F172A;
+            outline: none;
+            padding: 1px 0;
+        }
+
+        #pa-lobby-root.pa-dark .pa-inline-name-input {
+            color: #F8FAFC;
+        }
+
+        .pa-inline-name-input::placeholder {
+            color: #94A3B8;
+            font-weight: 700;
+        }
+
+        /* نوافذ الخيارات السفلية (Bottom-Sheet مطابقة لشخبط ومتكيفة مع الوضع الفاتح والداكن) */
+        .kh-sheet-backdrop {
+            --kh-surface: #FFFDF8;
+            --kh-paper: #F7F2E7;
+            --kh-ink: #1F1A16;
+            --kh-ink-2: #574E46;
+            --kh-ink-3: #8D8276;
+            --kh-stroke: #2B231D;
+            --kh-stroke-soft: rgba(43, 35, 29, 0.16);
+            --kh-stroke-mid: rgba(43, 35, 29, 0.28);
+            --kh-brand: #E05A2B;
+            --kh-brand-dark: #B94118;
+            --kh-amber-soft: #FEF7DC;
+            --kh-red: #DC2626;
+
+            position: fixed;
+            inset: 0;
+            z-index: 10040;
+            background: rgba(15, 20, 30, 0.56);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            color: var(--kh-ink);
+        }
+
+        html.dark .kh-sheet-backdrop {
+            --kh-surface: #172030;
+            --kh-paper: #0F1520;
+            --kh-ink: #F5F1E8;
+            --kh-ink-2: #CBD5E1;
+            --kh-ink-3: #8A99B0;
+            --kh-stroke: #475569;
+            --kh-stroke-soft: rgba(148, 163, 184, 0.16);
+            --kh-stroke-mid: rgba(148, 163, 184, 0.28);
+            --kh-brand: #F97316;
+            --kh-brand-dark: #C2410C;
+            --kh-amber-soft: rgba(251, 191, 36, 0.14);
+            --kh-red: #F87171;
+        }
+
+        .kh-sheet-backdrop.active {
+            display: flex;
+            animation: khFadeIn 0.18s ease both;
+        }
+
+        @keyframes khFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .kh-sheet {
+            width: 100%;
+            max-width: 470px;
+            max-height: 89dvh;
+            overflow: hidden;
+            background: var(--kh-surface);
+            border: 1.8px solid var(--kh-stroke);
+            border-bottom: none;
+            border-radius: 22px 22px 0 0;
+            padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            box-shadow: 0 -14px 38px rgba(0, 0, 0, 0.28);
+            animation: khSheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .kh-sheet-scroll {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding-left: 2px;
+        }
+
+        .kh-sheet-footer {
+            flex-shrink: 0;
+            padding-top: 8px;
+            border-top: 1.4px dashed var(--kh-stroke-soft);
+        }
+
+        @keyframes khSheetUp {
+            from { transform: translateY(38px); opacity: 0.4; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (min-width: 640px) {
+            .kh-sheet-backdrop {
+                align-items: center;
+                padding: 16px;
+            }
+            .kh-sheet {
+                border-bottom: 1.8px solid var(--kh-stroke);
+                border-radius: 20px;
+                padding: 18px;
+                box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+            }
+            .kh-sheet-handle {
+                display: none;
+            }
+        }
+
+        .kh-sheet-handle {
+            width: 40px;
+            height: 4px;
+            border-radius: 99px;
+            background: var(--kh-stroke-mid);
+            margin: -2px auto 2px;
+            flex-shrink: 0;
+        }
+
+        .kh-sheet-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 9px;
+            border-bottom: 1.4px dashed var(--kh-stroke-soft);
+        }
+
+        .kh-sheet-top h3 {
+            font-size: 17.5px;
+            font-weight: 900;
+            color: var(--kh-ink);
+            margin: 0;
+        }
+
+        .kh-sheet-icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 11px;
+            border: 1.6px solid var(--kh-stroke-mid);
+            background: var(--kh-surface);
+            color: var(--kh-ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.12s ease;
+        }
+
+        .kh-sheet-icon-btn:active {
+            transform: scale(0.93);
+        }
+
+        .kh-opt-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: var(--kh-paper);
+            border: 1.4px solid var(--kh-stroke-soft);
+        }
+
+        .kh-opt-txt {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 1px;
+        }
+
+        .kh-opt-txt strong {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--kh-ink);
+        }
+
+        .kh-opt-txt span {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--kh-ink-3);
+        }
+
+        .kh-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .kh-step-btn {
+            width: 31px;
+            height: 31px;
+            border-radius: 10px;
+            border: 1.6px solid var(--kh-stroke-mid);
+            background: var(--kh-surface);
+            color: var(--kh-ink);
+            font-size: 17px;
+            font-weight: 900;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.1s ease;
+        }
+
+        .kh-step-btn:active {
+            transform: scale(0.92);
+        }
+
+        .kh-step-val {
+            min-width: 44px;
+            text-align: center;
+            font-family: 'Changa', 'Cairo', sans-serif;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--kh-brand);
+        }
+
+        .kh-switch {
+            width: 48px;
+            height: 27px;
+            border-radius: 999px;
+            border: 1.6px solid var(--kh-stroke-mid);
+            background: #CBD5E1;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        html.dark .kh-switch {
+            background: #334155;
+        }
+
+        .kh-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .kh-switch.is-on {
+            background: #16A34A;
+            border-color: #15803D;
+        }
+
+        .kh-switch.is-on::after {
+            transform: translateX(-21px);
+        }
+
+        .kh-code-input {
+            width: 100%;
+            border: 1.8px solid var(--kh-stroke-mid);
+            border-radius: 14px;
+            background: var(--kh-paper);
+            color: var(--kh-ink);
+            padding: 13px 14px;
+            font-family: 'Changa', 'Cairo', monospace;
+            font-size: 24px;
+            font-weight: 800;
+            text-align: center;
+            letter-spacing: 6px;
+            direction: ltr;
+            outline: none;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .kh-code-input:focus {
+            border-color: var(--kh-brand);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+        }
+
+        .kh-cta-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 15.5px;
+            font-weight: 900;
+            color: #FFFFFF;
+            cursor: pointer;
+            border: 1.8px solid transparent;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .kh-cta-btn:active:not(:disabled) {
+            transform: translateY(2px);
+        }
+
+        .kh-cta-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .kh-cta-orange {
+            background: linear-gradient(180deg, #FF7B24 0%, #EA580C 100%);
+            border-color: #C2410C;
+            box-shadow: 0 3px 0 #9A3412, 0 10px 20px -6px rgba(234, 88, 12, 0.45);
+        }
+
+        .kh-cta-blue {
+            background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+            border-color: #1E40AF;
+            box-shadow: 0 3px 0 #1E3A8A, 0 10px 20px -6px rgba(37, 99, 235, 0.42);
+        }
+
+        .kh-cta-green {
+            background: linear-gradient(180deg, #22C55E 0%, #16A34A 100%);
+            border-color: #15803D;
+            box-shadow: 0 3px 0 #166534;
+            width: auto;
+            padding: 8px 15px;
+            font-size: 13px;
+            border-radius: 12px;
+        }
+
+        .kh-cats-accordion-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: var(--kh-paper);
+            border: 1.5px dashed var(--kh-stroke-mid);
+            color: var(--kh-ink);
+            font-family: 'Cairo', sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .kh-cats-accordion-btn i.chev {
+            transition: transform 0.22s ease;
+        }
+
+        .kh-cats-accordion-btn.is-open i.chev {
+            transform: rotate(180deg);
+        }
+
+        .kh-cats-collapsible {
+            display: none;
+            margin-top: 2px;
+        }
+
+        .kh-cats-collapsible.is-open {
+            display: block;
+        }
+
+        .kh-public-empty {
+            padding: 22px 14px;
+            border-radius: 15px;
+            background: var(--kh-amber-soft);
+            border: 1.4px solid rgba(251, 191, 36, 0.26);
+            text-align: center;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--kh-ink);
+            line-height: 1.7;
+        }
+
+        .kh-public-empty small {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--kh-ink-2);
+            margin-top: 2px;
+        }
+
+        .kh-public-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: var(--kh-paper);
+            border: 1.4px solid var(--kh-stroke-soft);
+        }
+
+        .kh-public-av {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: var(--kh-surface);
+            border: 1.5px solid var(--kh-stroke-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            padding: 2px;
+        }
+
+        .kh-public-av svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        /* رفع طبقة نافذة تعديل الشخصية والإشعارات لتظهر بسلاسة فوق الشاشة الرئيسية */
+        #modal-customizer.modal-backdrop {
+            position: fixed !important;
+            z-index: 10055 !important;
+        }
+
+        #khandaq-toast {
+            position: fixed !important;
+            z-index: 10095 !important;
+        }
     </style>
 </head>
 
@@ -8200,6 +8731,261 @@
 
             <button type="button" class="arena-slate-btn is-next-cta" style="min-height:48px;font-size:17px;"
                 onclick="saveCharacterCustomizer()">
+                <i class="fa-solid fa-check"></i> حفظ الشخصية والاسم
+            </button>
+        </div>
+    </div>
+
+    <!-- إشعار التنبيه العام (يظهر دائماً فوق جميع النوافذ) -->
+    <div id="khandaq-toast" class="khandaq-toast" role="status"></div>
+
+    <!-- ==================== نافذة إنشاء غرفة الخندق (Bottom-Sheet بنمط شخبط) ==================== -->
+    <div id="modal-create" class="kh-sheet-backdrop" onclick="if(event.target===this) closeModals()">
+        <div class="kh-sheet" onclick="event.stopPropagation()">
+            <div class="kh-sheet-handle"></div>
+            <div class="kh-sheet-top">
+                <h3>✨ إنشاء غرفة الخندق</h3>
+                <button type="button" class="kh-sheet-icon-btn" onclick="closeModals()" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="kh-sheet-scroll">
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>عدد الجولات</strong>
+                        <span>عدد الأسئلة في المباراة</span>
+                    </div>
+                    <div class="kh-stepper">
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('rounds', -1)">−</button>
+                        <span class="kh-step-val" id="create-val-rounds">5</span>
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('rounds', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>وقت الكتابة لكل جولة</strong>
+                        <span>الثواني المسموحة لتأليف إجابة مقنعة</span>
+                    </div>
+                    <div class="kh-stepper">
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('writeTime', -1)">−</button>
+                        <span class="kh-step-val" id="create-val-writetime">45ث</span>
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('writeTime', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>وقت التصويت</strong>
+                        <span>الثواني لاختيار الإجابة الصحيحة</span>
+                    </div>
+                    <div class="kh-stepper">
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('voteTime', -1)">−</button>
+                        <span class="kh-step-val" id="create-val-votetime">25ث</span>
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('voteTime', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>أقصى عدد لاعبين</strong>
+                        <span>من 4 حتى 12 لاعباً أونلاين</span>
+                    </div>
+                    <div class="kh-stepper">
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('maxPlayers', -1)">−</button>
+                        <span class="kh-step-val" id="create-val-maxp">12</span>
+                        <button type="button" class="kh-step-btn" onclick="adjustCreateStep('maxPlayers', 1)">+</button>
+                    </div>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>التحقق الذكي بالذكاء الاصطناعي 🤖</strong>
+                        <span>ينبّهك إذا طابقت إجابتك الإجابة الصحيحة</span>
+                    </div>
+                    <button id="create-set-ai" type="button" class="kh-switch is-on" aria-pressed="true"
+                        onclick="toggleCreateSwitch('ai')"></button>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>غرفة عامة للجميع</strong>
+                        <span>تظهر في قائمة الغرف العامة المفتوحة</span>
+                    </div>
+                    <button id="create-set-public" type="button" class="kh-switch is-on" aria-pressed="true"
+                        onclick="toggleCreateSwitch('public')"></button>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>وضع الفرق</strong>
+                        <span>تقسيم اللاعبين إلى فرق متنافسة</span>
+                    </div>
+                    <button id="create-set-teams" type="button" class="kh-switch" aria-pressed="false"
+                        onclick="toggleCreateSwitch('teams')"></button>
+                </div>
+
+                <div class="kh-opt-row">
+                    <div class="kh-opt-txt">
+                        <strong>زر التخمين العشوائي 💡</strong>
+                        <span>إظهار اقتراح إجابة مخادعة أثناء الكتابة</span>
+                    </div>
+                    <button id="create-set-random-bluff" type="button" class="kh-switch is-on" aria-pressed="true"
+                        onclick="toggleCreateSwitch('randomBluff')"></button>
+                </div>
+
+                <!-- تخصيص فئات الأسئلة (114 تصنيفاً) داخل درج أنيق -->
+                <button id="btn-toggle-create-cats" type="button" class="kh-cats-accordion-btn"
+                    onclick="toggleCreateCatsCollapse()">
+                    <span>🎯 تخصيص فئات الأسئلة (<strong id="create-cats-summary" style="color:var(--kh-brand);">6</strong> مفعّلة • 114 تصنيف)</span>
+                    <i class="fa-solid fa-chevron-down chev"></i>
+                </button>
+                <div id="create-cats-collapse" class="kh-cats-collapsible">
+                    <div id="create-categories-list" class="cat-shield-list"></div>
+                </div>
+            </div>
+
+            <div class="kh-sheet-footer">
+                <button id="btn-confirm-create" type="button" class="kh-cta-btn kh-cta-orange"
+                    onclick="createServerRoom(event)">
+                    <i class="fa-solid fa-rocket"></i>
+                    <span>افتح الغرفة الآن</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة الدخول بكود الغرفة (Bottom-Sheet بنمط شخبط) ==================== -->
+    <div id="modal-join" class="kh-sheet-backdrop" onclick="if(event.target===this) closeModals()">
+        <div class="kh-sheet" onclick="event.stopPropagation()">
+            <div class="kh-sheet-handle"></div>
+            <div class="kh-sheet-top">
+                <h3>🔑 الدخول بكود الغرفة</h3>
+                <button type="button" class="kh-sheet-icon-btn" onclick="closeModals()" aria-label="إغلاق">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div>
+                <label for="join-room-code"
+                    style="display:block;font-size:12.5px;font-weight:800;margin-bottom:7px;color:var(--kh-ink-2);">أدخل الكود المكوّن من 5 أرقام</label>
+                <input id="join-room-code" type="text" inputmode="numeric" maxlength="6" class="kh-code-input"
+                    placeholder="48291" onkeydown="if(event.key==='Enter') joinServerRoom(event)">
+            </div>
+
+            <button id="btn-confirm-join" type="button" class="kh-cta-btn kh-cta-blue"
+                onclick="joinServerRoom(event)">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                <span>دخول الغرفة</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة الغرف العامة (Bottom-Sheet بنمط شخبط) ==================== -->
+    <div id="modal-public-rooms" class="kh-sheet-backdrop" onclick="if(event.target===this) closeModals()">
+        <div class="kh-sheet" onclick="event.stopPropagation()">
+            <div class="kh-sheet-handle"></div>
+            <div class="kh-sheet-top">
+                <h3>🌍 الغرف العامة</h3>
+                <div style="display:flex;align-items:center;gap:6px;">
+                    <button type="button" class="kh-sheet-icon-btn" title="تحديث القائمة"
+                        onclick="loadPublicRoomsList()">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </button>
+                    <button type="button" class="kh-sheet-icon-btn" onclick="closeModals()" aria-label="إغلاق">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="public-rooms-list" class="kh-sheet-scroll" style="min-height:96px;"></div>
+        </div>
+    </div>
+
+    <!-- ==================== استوديو تعديل الشخصية (فوق الشاشة الرئيسية) ==================== -->
+    <div id="modal-customizer" class="modal-backdrop" onclick="if(event.target===this) closeCustomizerModal()">
+        <div class="customizer-modal-card" onclick="event.stopPropagation()">
+            <div class="customizer-top-bar">
+                <h3 class="customizer-title">تعديل الشخصية</h3>
+                <button type="button" class="hud-circle-btn" style="width:32px;height:32px;font-size:13px;"
+                    onclick="closeCustomizerModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="customizer-handheld-card">
+                <div class="customizer-lcd-box">
+                    <div class="home-lcd-sunburst" aria-hidden="true"></div>
+                    <div class="home-lcd-diamonds" aria-hidden="true"></div>
+                    <button type="button" class="customizer-rand-btn" title="تشكيلة عشوائية"
+                        onclick="randomizeMyCharacter(event)">
+                        <i class="fa-solid fa-dice"></i>
+                    </button>
+                    <div id="customizer-live-preview" class="customizer-preview-svg"></div>
+                </div>
+
+                <input id="customizer-name-input" type="text" class="customizer-name-input" maxlength="18"
+                    placeholder="أدخل اسمك" onkeydown="if(event.key==='Enter') saveCharacterCustomizer()">
+
+                <div class="customizer-handheld-chin" aria-hidden="true">
+                    <div class="chin-dots">
+                        <span style="width:5px;height:5px;"></span>
+                        <span style="width:5px;height:5px;"></span>
+                        <span style="width:5px;height:5px;"></span>
+                    </div>
+                    <div class="chin-power-group">
+                        <span class="chin-power-bar" style="width:22px;height:5px;"></span>
+                        <span class="chin-power-dot" style="width:5px;height:5px;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customizer-folder-wrap">
+                <div class="customizer-tabs-row">
+                    <button id="ctab-acc" type="button" class="customizer-folder-tab active"
+                        onclick="switchCustomizerTab('acc')">
+                        <svg viewBox="0 0 36 22" fill="none">
+                            <path d="M3 5 H15 L14 15 C14 17 11 18 8.5 18 C5.5 18 3.5 16 3.5 13 Z"
+                                fill="currentColor" stroke="#14081E" stroke-width="2.2" />
+                            <path d="M21 5 H33 L32.5 13 C32.5 16 30.5 18 27.5 18 C25 18 22 17 22 15 Z"
+                                fill="currentColor" stroke="#14081E" stroke-width="2.2" />
+                            <path d="M15 7 H21" stroke="#14081E" stroke-width="2.8" />
+                            <path d="M6 8 L9 12 M24 8 L27 12" stroke="#FFFFFF" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>إكسسوارات</span>
+                    </button>
+                    <button id="ctab-face" type="button" class="customizer-folder-tab"
+                        onclick="switchCustomizerTab('face')">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <circle cx="11" cy="11" r="3.4" fill="currentColor" />
+                            <circle cx="21" cy="11" r="3.4" fill="currentColor" />
+                            <rect x="8" y="18" width="16" height="8" rx="4" fill="#FFFFFF"
+                                stroke="currentColor" stroke-width="2.2" />
+                            <path d="M13 18 V26 M19 18 V26" stroke="currentColor" stroke-width="1.8" />
+                        </svg>
+                        <span>الوجه</span>
+                    </button>
+                    <button id="ctab-color" type="button" class="customizer-folder-tab"
+                        onclick="switchCustomizerTab('color')">
+                        <svg viewBox="0 0 30 32" fill="none">
+                            <rect x="4" y="3" width="22" height="26" rx="5" fill="currentColor"
+                                stroke="#14081E" stroke-width="2.2" />
+                            <rect x="8" y="7" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#14081E"
+                                stroke-width="1.8" />
+                            <circle cx="11" cy="23" r="1.8" fill="#FFFFFF" />
+                            <circle cx="19" cy="23" r="1.8" fill="#FFFFFF" />
+                        </svg>
+                        <span>اللون</span>
+                    </button>
+                </div>
+
+                <div class="customizer-tray-panel">
+                    <div id="customizer-grid" class="customizer-grid"></div>
+                </div>
+            </div>
+
+            <button type="button" class="arena-slate-btn is-next-cta"
+                style="min-height:48px;font-size:17px;" onclick="saveCharacterCustomizer()">
                 <i class="fa-solid fa-check"></i> حفظ الشخصية والاسم
             </button>
         </div>
@@ -10074,12 +10860,6 @@
                         seen.add(tok);
                         out.push(tok);
                     }
-                } else if (SUBCAT_BY_ID[tok]) {
-                    const mapped = 'sub:' + tok;
-                    if (!seen.has(mapped)) { seen.add(mapped); out.push(mapped); }
-                } else if (GROUP_BY_ID[tok]) {
-                    const mapped = 'group:' + tok;
-                    if (!seen.has(mapped)) { seen.add(mapped); out.push(mapped); }
                 }
             });
             return out.length ? out : [...DEFAULT_ENABLED_TOKENS];
@@ -10087,52 +10867,51 @@
 
         function countActiveSubcategories(tokens) {
             const norm = normalizeEnabledCategoryTokens(tokens);
-            const covered = new Set();
+            const activeSubIds = new Set();
             norm.forEach(tok => {
                 if (tok.startsWith('group:')) {
                     const gid = tok.slice(6);
-                    (SUBCATS_BY_GROUP[gid] || []).forEach(s => covered.add(s.id));
+                    (SUBCATS_BY_GROUP[gid] || []).forEach(s => activeSubIds.add(s.id));
                 } else if (tok.startsWith('sub:')) {
-                    covered.add(tok.slice(4));
+                    const sid = tok.slice(4);
+                    if (SUBCAT_BY_ID[sid]) activeSubIds.add(sid);
                 }
             });
-            return covered.size || norm.length;
+            return activeSubIds.size || norm.length;
         }
 
+        let createVoteTime = 25;
         let createIsPublic = true;
         let createTeamMode = false;
-        let createVoteTime = 25;
         let createAiEnabled = true;
         let createRandomBluffEnabled = true;
         let createMaxPlayers = 12;
         let createEnabledCategories = [...DEFAULT_ENABLED_TOKENS];
-
         const openCategoryDrawerKeys = new Set();
 
         function toggleSettingsCard(cardId) {
             const el = document.getElementById(cardId);
-            if (!el) return;
-            el.classList.toggle('is-collapsed');
+            if (el) el.classList.toggle('is-collapsed');
         }
 
         function toggleCategoryDrawer(containerId, grpId) {
             const key = `${containerId}:${grpId}`;
-            const item = document.querySelector(`#${containerId} .cat-shield-item[data-cat="${grpId}"]`);
-            if (openCategoryDrawerKeys.has(key)) {
-                openCategoryDrawerKeys.delete(key);
-                if (item) item.classList.remove('is-open');
-            } else {
-                openCategoryDrawerKeys.add(key);
-                if (item) item.classList.add('is-open');
-            }
+            const willOpen = !openCategoryDrawerKeys.has(key);
+            if (willOpen) openCategoryDrawerKeys.add(key);
+            else openCategoryDrawerKeys.delete(key);
+
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const item = container.querySelector(`.cat-shield-item[data-cat="${grpId}"]`);
+            if (item) item.classList.toggle('is-open', willOpen);
         }
 
         function showSubcatInfo(subId, event) {
             if (event) event.stopPropagation();
             const sub = SUBCAT_BY_ID[subId];
             if (!sub) return;
-            const cnt = getSubcatBank(subId).length;
-            showToast(`${sub.icon} ${sub.label} (${cnt} سؤال): ${sub.desc}`, 'info');
+            const qCount = getSubcatBank(subId).length;
+            showToast(`${sub.icon || '📚'} ${sub.label} — يحتوي على ${qCount} سؤالاً`, 'info');
         }
 
         function applyCategoryToggleMutation(currentTokens, action, targetId) {
@@ -10144,14 +10923,13 @@
                 if (next.includes(gTok)) {
                     const candidate = next.filter(t => t !== gTok);
                     if (!candidate.length) {
-                        showToast('يجب تفعيل فئة واحدة على الأقل!', 'error');
+                        showToast('يجب إبقاء فئة واحدة مفعّلة على الأقل!', 'error');
                         return null;
                     }
-                    next = candidate;
-                } else {
-                    next = next.filter(t => !grpSubSet.has(t));
-                    next.push(gTok);
+                    return candidate;
                 }
+                next = next.filter(t => !grpSubSet.has(t));
+                next.push(gTok);
                 return next;
             }
 
